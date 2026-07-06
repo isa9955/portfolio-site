@@ -8,6 +8,7 @@ import SkillsMarquee from "@/components/SkillsMarquee";
 import ResumeCta from "@/components/ResumeCta";
 import OnRepeat from "@/components/OnRepeat";
 import Writing from "@/components/Writing";
+import Contact from "@/components/Contact";
 import { projects, songs, posts } from "@/lib/site";
 
 /** Serve an optional public asset only if it has actually been dropped in. */
@@ -32,6 +33,7 @@ export default function Home() {
       <ResumeCta />
       <OnRepeat songs={songs} />
       <Writing posts={posts} />
+      <Contact />
     </main>
   );
 }
