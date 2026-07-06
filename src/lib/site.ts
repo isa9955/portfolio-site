@@ -1,190 +1,150 @@
 /*
-  ┌─────────────────────────────────────────────────────────────────────────┐
-  │  EDIT ME — this is the single source of truth for all site content.       │
-  │  Everything here is placeholder text under the name "Isabella W."         │
-  │  Swap in your real details; the pages update automatically.               │
-  └─────────────────────────────────────────────────────────────────────────┘
+  ┌───────────────────────────────────────────────────────────────────────┐
+  │  EDIT ME — the single source of truth for on-page content.            │
+  │  Projects, posts, and songs can instead come from Sanity (see         │
+  │  src/sanity) — the values here are the fallback used whenever the     │
+  │  CMS is not configured or a fetch fails.                              │
+  └───────────────────────────────────────────────────────────────────────┘
 */
 
 export const site = {
-  name: "Isabella W.",
-  role: "CS @ Placeholder University",
-  // The one-line identity shown near the hero.
+  name: "Isabella",
   tagline:
-    "Software engineer working across full-stack, AI/ML, and security.",
-  // Longer hero sub-paragraph (kept in the spirit of your reference site).
-  intro:
-    "I build software at the intersection of clean systems and human-facing design — from resilient backends to ML-driven features to security that holds up under pressure.",
-  location: "City, Country",
+    "Isabella is a software engineer, AI researcher and storyteller — building tools that feel alive, then telling the story of why they matter.",
   resumeUrl: "/resume.pdf", // drop your PDF into /public/resume.pdf
+  links: {
+    github: "https://github.com/isa9955",
+    // TODO: replace with your real LinkedIn profile URL.
+    linkedin: "https://www.linkedin.com/",
+  },
 };
 
-export const about = {
-  heading: "About",
-  paragraphs: [
-    "I'm a computer science student who likes the whole stack — the database schema, the API in the middle, the pixels at the edge, and the threat model wrapped around all of it.",
-    "Lately I've been going deep on [AI/ML — placeholder], shipping [full-stack projects — placeholder], and thinking hard about [security — placeholder]. I care about software that is fast, legible, and safe to trust.",
-    "Outside of code you'll find me [placeholder — hobbies, what lights you up]. I'm currently looking for [internship / new-grad] opportunities.",
-  ],
-};
+/* Neon room — the scrolling wall of roles. */
+export const roles = [
+  "software engineer",
+  "storyteller",
+  "ai engineer",
+  "student",
+  "researcher",
+];
+
+/* Garden pathway — one stone label per thing I am.
+   `top`/`left` are percentages within the tall pathway image;
+   `size` picks the label's type scale. */
+export interface PathwayStone {
+  text: string;
+  top: number;
+  left: number;
+  size: "lg" | "md" | "sm";
+}
+
+export const pathwayStones: PathwayStone[] = [
+  { text: "UIC Computer Science student.", top: 14, left: 50, size: "lg" },
+  { text: "Hackathon lover.", top: 29, left: 58, size: "lg" },
+  {
+    text: "Sports Biomechanics researcher + SWE at Shirley Ryan Ability Lab x UIC.",
+    top: 44,
+    left: 47,
+    size: "sm",
+  },
+  { text: "Prev. SWE sprintern @ IDOT x UIC.", top: 59, left: 56, size: "md" },
+  {
+    text: "Fitness Enthusiast (Boxing + Rock Climbing).",
+    top: 74,
+    left: 45,
+    size: "md",
+  },
+  { text: "Break Through Tech AI Fellow.", top: 89, left: 53, size: "lg" },
+];
 
 export interface Project {
+  kicker: string; // e.g. "IDOT SPRINTERNSHIP"
   title: string;
   blurb: string;
   tags: string[];
   year: string;
-  href?: string; // live link
-  repo?: string; // source link
+  /** Card color scheme on the dark rail. */
+  palette: "moss" | "rust";
+  href?: string;
 }
 
 export const projects: Project[] = [
   {
-    title: "Project One",
+    kicker: "IDOT SPRINTERNSHIP",
+    title: "Email Parser for IDOT",
     blurb:
-      "Placeholder — a one-sentence description of the problem, what you built, and the impact (metrics if you have them).",
-    tags: ["Next.js", "TypeScript", "Postgres"],
+      "An intelligent pipeline that reads inbound Illinois DOT emails, extracts structured intent, and routes them automatically — turning an inbox into a clean data stream.",
+    tags: ["Python", "NLP", "Automation"],
     year: "2025",
-    href: "#",
-    repo: "#",
+    palette: "moss",
   },
   {
-    title: "Project Two",
+    kicker: "WILDHACKS",
+    title: "Pill Guard",
     blurb:
-      "Placeholder — an ML project. What model / data / result, and why it mattered.",
-    tags: ["Python", "PyTorch", "ML"],
+      "A hackathon-born safety tool that helps people track medications and catch dangerous drug interactions before they happen — built in 24 hours, designed to keep going.",
+    tags: ["React", "Health", "24h build"],
     year: "2025",
-    href: "#",
-    repo: "#",
-  },
-  {
-    title: "Project Three",
-    blurb:
-      "Placeholder — a security project. What you attacked/defended and what you learned.",
-    tags: ["Security", "Go", "CTF"],
-    year: "2024",
-    href: "#",
-    repo: "#",
-  },
-  {
-    title: "Project Four",
-    blurb:
-      "Placeholder — a backend/systems project. Scale, latency, or architecture highlights.",
-    tags: ["Rust", "gRPC", "Redis"],
-    year: "2024",
-    href: "#",
-    repo: "#",
-  },
-  {
-    title: "Project Five",
-    blurb:
-      "Placeholder — a frontend/design-forward project. The interaction or craft you're proud of.",
-    tags: ["React", "Framer Motion", "Design"],
-    year: "2024",
-    href: "#",
-    repo: "#",
-  },
-  {
-    title: "Project Six",
-    blurb:
-      "Placeholder — a research or hackathon project. The question and the finding.",
-    tags: ["Research", "Data", "Viz"],
-    year: "2023",
-    href: "#",
-    repo: "#",
+    palette: "rust",
   },
 ];
 
-export interface Job {
-  company: string;
+export const skills = [
+  "Python",
+  "TypeScript",
+  "React",
+  "Next.js",
+  "PyTorch",
+  "TensorFlow",
+  "Node.js",
+  "PostgreSQL",
+  "LangChain",
+  "AWS",
+  "Docker",
+  "Java",
+  "C++",
+  "Git",
+  "Pandas",
+  "Figma",
+  "Tailwind",
+  "NLP",
+];
+
+export interface Song {
   title: string;
-  period: string;
-  summary: string;
-  stack: string[];
+  artist: string;
+  /** Optional cover art path under /public (e.g. /covers/style.jpg). */
+  cover?: string;
 }
 
-export const experience: Job[] = [
-  {
-    company: "Company A",
-    title: "Software Engineering Intern",
-    period: "Summer 2025",
-    summary:
-      "Placeholder — what you owned, what you shipped, and the measurable result.",
-    stack: ["TypeScript", "AWS", "PostgreSQL"],
-  },
-  {
-    company: "Company B",
-    title: "Research Assistant",
-    period: "2024 – 2025",
-    summary:
-      "Placeholder — the research area, your contribution, and any publication or demo.",
-    stack: ["Python", "PyTorch"],
-  },
-  {
-    company: "Company C",
-    title: "Teaching Assistant",
-    period: "2024",
-    summary:
-      "Placeholder — the course, how many students, and what you helped them learn.",
-    stack: ["Data Structures", "C++"],
-  },
+export const songs: Song[] = [
+  { title: "Lose My Mind", artist: "Don Toliver ft. Doja Cat" },
+  { title: "All The Stars", artist: "Kendrick Lamar & SZA" },
+  { title: "GIRLS", artist: "The Kid LAROI" },
+  { title: "Nokia", artist: "Drake" },
+  { title: "Style", artist: "Taylor Swift" },
 ];
 
-export const skills: { group: string; items: string[] }[] = [
+export interface Post {
+  title: string;
+  date: string; // display form, e.g. "MAR 2025"
+  href: string;
+}
+
+export const posts: Post[] = [
   {
-    group: "Languages",
-    items: ["TypeScript", "Python", "Go", "Rust", "C++", "SQL"],
+    title: "What building an email parser taught me about intent",
+    date: "MAR 2025",
+    href: "#",
   },
   {
-    group: "Full-stack",
-    items: ["React", "Next.js", "Node", "Postgres", "Redis", "GraphQL"],
+    title: "24 hours, one idea: the making of Pill Guard",
+    date: "FEB 2025",
+    href: "#",
   },
   {
-    group: "AI / ML",
-    items: ["PyTorch", "scikit-learn", "Pandas", "Transformers"],
-  },
-  {
-    group: "Security",
-    items: ["Threat modeling", "Web exploitation", "CTFs", "Cryptography"],
-  },
-  {
-    group: "Tooling",
-    items: ["Git", "Docker", "AWS", "Linux", "CI/CD"],
+    title: "Why every engineer should learn to tell a story",
+    date: "JAN 2025",
+    href: "#",
   },
 ];
-
-export const education = {
-  school: "Placeholder University",
-  degree: "B.S. in Computer Science",
-  period: "2022 – 2026",
-  details:
-    "Relevant coursework: Algorithms, Operating Systems, Machine Learning, Computer Security, Distributed Systems. GPA / honors — placeholder.",
-};
-
-// The personal, human touch — what you're into right now.
-export const currently = {
-  heading: "Currently",
-  note: "A rotating snapshot of what's on repeat. Swap these anytime.",
-  songs: [
-    { title: "Song Title", artist: "Artist" },
-    { title: "Song Title", artist: "Artist" },
-    { title: "Song Title", artist: "Artist" },
-  ],
-  watching: [
-    { title: "Show / Film", note: "why you love it" },
-    { title: "Show / Film", note: "why you love it" },
-  ],
-  reading: [{ title: "Book / Paper", note: "what it's teaching you" }],
-};
-
-/*
-  Contact links are stored base64-encoded so scrapers pulling the raw HTML/JS
-  bundle don't get clean, harvestable addresses. They're decoded in the browser
-  only when the user actually interacts. Replace the encoded values below.
-
-  To encode a new value in your browser console:  btoa("you@example.com")
-*/
-export const contactEncoded = {
-  email: "aGVsbG9AaXNhYmVsbGEtdy5kZXY=", // hello@isabella-w.dev
-  github: "aHR0cHM6Ly9naXRodWIuY29tL2lzYWJlbGxhLXc=", // https://github.com/isabella-w
-  linkedin: "aHR0cHM6Ly9saW5rZWRpbi5jb20vaW4vaXNhYmVsbGEtdw==", // https://linkedin.com/in/isabella-w
-};
