@@ -3,6 +3,8 @@ import path from "node:path";
 import Hero from "@/components/Hero";
 import NeonRoom from "@/components/NeonRoom";
 import Pathway from "@/components/Pathway";
+import ProjectsRail from "@/components/ProjectsRail";
+import { projects } from "@/lib/site";
 
 /** Serve an optional public asset only if it has actually been dropped in. */
 function publicAsset(rel: string): string | undefined {
@@ -21,6 +23,7 @@ export default function Home() {
           publicAsset("images/pathway.png") ?? "/images/pathway.svg"
         }
       />
+      <ProjectsRail projects={projects} />
     </main>
   );
 }
