@@ -9,7 +9,7 @@ import ResumeCta from "@/components/ResumeCta";
 import OnRepeat from "@/components/OnRepeat";
 import Writing from "@/components/Writing";
 import Contact from "@/components/Contact";
-import { projects, songs, posts } from "@/lib/site";
+import { getPosts, getProjects, getSongs } from "@/sanity/lib/fetch";
 
 /** Serve an optional public asset only if it has actually been dropped in. */
 function publicAsset(rel: string): string | undefined {
@@ -18,7 +18,14 @@ function publicAsset(rel: string): string | undefined {
     : undefined;
 }
 
-export default function Home() {
+export default async function Home() {
+  // CMS-backed content with a hand-editable fallback in src/lib/site.ts.
+  const [projects, songs, posts] = await Promise.all([
+    getProjects(),
+    getSongs(),
+    getPosts(),
+  ]);
+
   return (
     <main>
       <Hero />
