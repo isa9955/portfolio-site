@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 724 2172" preserveAspectRatio="xMidYMid slice">
+  <!-- Placeholder golden-hour garden path. Replace by dropping the real
+       export from the design project at /public/images/pathway.png -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8a45c"/>
+      <stop offset=".25" stop-color="#c97f4e"/>
+      <stop offset=".55" stop-color="#7d5a3e"/>
+      <stop offset="1" stop-color="#3c3226"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".08" r=".5">
+      <stop offset="0" stop-color="#ffe9b8" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9c8a8"/>
+      <stop offset="1" stop-color="#9d8b6c"/>
+    </linearGradient>
+  </defs>
+  <rect width="724" height="2172" fill="url(#sky)"/>
+  <rect width="724" height="900" fill="url(#glow)"/>
+  <!-- foliage banks -->
+  <g fill="#2f3b22" opacity=".85">
+    <ellipse cx="60" cy="500" rx="220" ry="150"/>
+    <ellipse cx="680" cy="760" rx="240" ry="170"/>
+    <ellipse cx="30" cy="1050" rx="230" ry="180"/>
+    <ellipse cx="700" cy="1350" rx="250" ry="190"/>
+    <ellipse cx="40" cy="1650" rx="240" ry="190"/>
+    <ellipse cx="690" cy="1950" rx="260" ry="200"/>
+  </g>
+  <g fill="#44532e" opacity=".7">
+    <ellipse cx="120" cy="640" rx="180" ry="110"/>
+    <ellipse cx="620" cy="930" rx="190" ry="120"/>
+    <ellipse cx="90" cy="1250" rx="180" ry="130"/>
+    <ellipse cx="640" cy="1560" rx="200" ry="140"/>
+    <ellipse cx="110" cy="1860" rx="190" ry="140"/>
+  </g>
+  <!-- winding stepping stones -->
+  <g fill="url(#stone)" stroke="#6f6046" stroke-width="4">
+    <ellipse cx="362" cy="330" rx="120" ry="46"/>
+    <ellipse cx="420" cy="640" rx="126" ry="48"/>
+    <ellipse cx="340" cy="960" rx="130" ry="50"/>
+    <ellipse cx="405" cy="1290" rx="132" ry="52"/>
+    <ellipse cx="326" cy="1620" rx="136" ry="54"/>
+    <ellipse cx="384" cy="1950" rx="140" ry="56"/>
+  </g>
+  <!-- soft light shafts -->
+  <g fill="#ffdf9e" opacity=".12">
+    <polygon points="200,0 320,0 140,2172 20,2172"/>
+    <polygon points="520,0 640,0 760,2172 640,2172"/>
+  </g>
+</svg>
