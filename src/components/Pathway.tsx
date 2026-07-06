@@ -6,19 +6,21 @@ import {
   useReducedMotion,
   useScroll,
 } from "framer-motion";
-import Reveal from "@/components/Reveal";
 import { pathwayStones } from "@/lib/site";
 
 const SIZE_CLASS: Record<string, string> = {
-  lg: "max-w-[260px] text-[clamp(19px,2vw,26px)] leading-[1.2]",
-  md: "max-w-[260px] text-[clamp(17px,1.8vw,22px)] leading-[1.25]",
-  sm: "max-w-[300px] text-[clamp(15px,1.5vw,19px)] leading-[1.32]",
+  lg: "max-w-[min(46vw,420px)] text-[clamp(20px,2.6vw,38px)] leading-[1.2]",
+  md: "max-w-[min(46vw,420px)] text-[clamp(18px,2.2vw,32px)] leading-[1.25]",
+  sm: "max-w-[min(52vw,480px)] text-[clamp(16px,1.9vw,27px)] leading-[1.32]",
 };
 
 /**
- * "Who I am" — a tall garden-path image pinned in a frame and panned by
- * scroll; one label per stepping stone fades/blurs in as its stone
- * reaches eye level. Pan is translate3d-only.
+ * "Who I am" — the garden-path image fills the whole section edge to
+ * edge; scrolling pans down the path and one label per stepping stone
+ * fades/blurs in as its stone reaches eye level. Pan is translate3d-only.
+ *
+ * The image is exactly 3× as tall as it is wide (724×2172), so a
+ * full-width pan needs 300vw of section height for a 1:1 scroll ratio.
  */
 export default function Pathway({ imageSrc }: { imageSrc: string }) {
   const reduced = useReducedMotion();
@@ -79,72 +81,72 @@ export default function Pathway({ imageSrc }: { imageSrc: string }) {
   }, [reduced]);
 
   return (
-    <>
-      <section id="about" className="relative bg-canvas px-[7vw] pb-[8vh] pt-[16vh]">
-        <Reveal>
-          <div className="mb-6 font-mono text-xs tracking-[.3em] text-accent-ink">
+    <section
+      id="about"
+      ref={sectionRef}
+      className="relative bg-canvas"
+      style={{ height: reduced ? "auto" : "300vw" }}
+    >
+      <div
+        className={
+          reduced
+            ? "relative w-full"
+            : "sticky top-0 h-screen w-full overflow-hidden"
+        }
+      >
+        <div
+          ref={frameRef}
+          className={`relative w-full overflow-hidden ${reduced ? "" : "h-full"}`}
+        >
+          <div
+            ref={wrapRef}
+            className={
+              reduced
+                ? "relative w-full"
+                : "absolute left-0 top-0 w-full will-change-transform"
+            }
+            style={{ aspectRatio: "724/2172" }}
+          >
+            {/* Full-bleed pan image: sized by the aspect-ratio wrapper,
+                panned by scroll — plain <img>, next/image adds nothing
+                for a local full-width decorative asset. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={imageSrc}
+              alt="Stepping-stone garden path at golden hour"
+              className="block h-full w-full object-cover"
+            />
+            {pathwayStones.map((stone, i) => (
+              <div
+                key={stone.text}
+                ref={(el) => {
+                  labelRefs.current[i] = el;
+                }}
+                className={`absolute text-center font-display italic text-[#fbf4e6] ${SIZE_CLASS[stone.size]}`}
+                style={{
+                  top: `${stone.top}%`,
+                  left: `${stone.left}%`,
+                  transform: "translate(-50%, 16px)",
+                  opacity: 0,
+                  filter: "blur(6px)",
+                  textShadow:
+                    "0 2px 16px rgba(40,24,10,.65),0 0 30px rgba(40,24,10,.4)",
+                }}
+              >
+                {stone.text}
+              </div>
+            ))}
+          </div>
+
+          {/* Section kicker pinned over the image */}
+          <div
+            className="pointer-events-none absolute left-[7vw] top-[5vh] z-10 font-mono text-xs tracking-[.3em] text-[#fbf4e6]"
+            style={{ textShadow: "0 2px 14px rgba(40,24,10,.75)" }}
+          >
             (01) — WHO I AM
           </div>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <p className="m-0 max-w-[640px] font-display text-[clamp(22px,3vw,32px)] italic leading-[1.25] text-[#2b251f]">
-            Scroll to walk the path — one stone for every thing I am.
-          </p>
-        </Reveal>
-      </section>
-
-      <section
-        ref={sectionRef}
-        className="relative bg-canvas"
-        style={{ height: reduced ? "auto" : "calc(100vh + 1300px)" }}
-      >
-        <div className="sticky top-0 flex h-screen items-center justify-center overflow-hidden">
-          <div
-            ref={frameRef}
-            className="relative h-[min(82vh,760px)] w-[min(70vw,560px)] overflow-hidden rounded-[32px]"
-            style={{
-              boxShadow:
-                "0 50px 130px rgba(58,48,36,.35), 0 0 0 1px rgba(58,48,36,.08)",
-            }}
-          >
-            <div
-              ref={wrapRef}
-              className="absolute left-0 top-0 w-full will-change-transform"
-              style={{ aspectRatio: "724/2172" }}
-            >
-              {/* Tall pan image: sized by the aspect-ratio wrapper, panned by
-                  scroll — plain <img>, next/image adds nothing for a local
-                  full-width decorative asset. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={imageSrc}
-                alt="Stepping-stone garden path at golden hour"
-                className="block h-full w-full object-cover"
-              />
-              {pathwayStones.map((stone, i) => (
-                <div
-                  key={stone.text}
-                  ref={(el) => {
-                    labelRefs.current[i] = el;
-                  }}
-                  className={`absolute text-center font-display italic text-[#fbf4e6] ${SIZE_CLASS[stone.size]}`}
-                  style={{
-                    top: `${stone.top}%`,
-                    left: `${stone.left}%`,
-                    transform: "translate(-50%, 16px)",
-                    opacity: 0,
-                    filter: "blur(6px)",
-                    textShadow:
-                      "0 2px 16px rgba(40,24,10,.65),0 0 30px rgba(40,24,10,.4)",
-                  }}
-                >
-                  {stone.text}
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

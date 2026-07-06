@@ -118,11 +118,19 @@ export interface Song {
 }
 
 export const songs: Song[] = [
-  { title: "Lose My Mind", artist: "Don Toliver ft. Doja Cat" },
-  { title: "All The Stars", artist: "Kendrick Lamar & SZA" },
-  { title: "GIRLS", artist: "The Kid LAROI" },
-  { title: "Nokia", artist: "Drake" },
-  { title: "Style", artist: "Taylor Swift" },
+  {
+    title: "Lose My Mind",
+    artist: "Don Toliver ft. Doja Cat",
+    cover: "/covers/lose-my-mind.jpeg",
+  },
+  {
+    title: "All The Stars",
+    artist: "Kendrick Lamar & SZA",
+    cover: "/covers/all-the-stars.jpeg",
+  },
+  { title: "GIRLS", artist: "The Kid LAROI", cover: "/covers/girls.jpeg" },
+  { title: "Nokia", artist: "Drake", cover: "/covers/nokia.jpg" },
+  { title: "Style", artist: "Taylor Swift", cover: "/covers/style.jpeg" },
 ];
 
 export interface Post {
