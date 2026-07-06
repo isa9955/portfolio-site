@@ -4,7 +4,11 @@ import Hero from "@/components/Hero";
 import NeonRoom from "@/components/NeonRoom";
 import Pathway from "@/components/Pathway";
 import ProjectsRail from "@/components/ProjectsRail";
-import { projects } from "@/lib/site";
+import SkillsMarquee from "@/components/SkillsMarquee";
+import ResumeCta from "@/components/ResumeCta";
+import OnRepeat from "@/components/OnRepeat";
+import Writing from "@/components/Writing";
+import { projects, songs, posts } from "@/lib/site";
 
 /** Serve an optional public asset only if it has actually been dropped in. */
 function publicAsset(rel: string): string | undefined {
@@ -24,6 +28,10 @@ export default function Home() {
         }
       />
       <ProjectsRail projects={projects} />
+      <SkillsMarquee />
+      <ResumeCta />
+      <OnRepeat songs={songs} />
+      <Writing posts={posts} />
     </main>
   );
 }
