@@ -29,6 +29,10 @@ const securityHeaders = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false, // don't advertise the framework in the X-Powered-By header
+  images: {
+    // Song cover art uploaded through Sanity Studio.
+    remotePatterns: [{ protocol: "https", hostname: "cdn.sanity.io" }],
+  },
   async headers() {
     return [
       {
