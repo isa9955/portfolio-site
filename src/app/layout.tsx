@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import {
   Instrument_Serif,
   Space_Grotesk,
@@ -40,11 +41,16 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  // Opt every page into per-request rendering: Next.js only stamps the CSP
+  // nonce (from middleware) onto its <script> tags for dynamic pages, and
+  // without the nonce our strict-dynamic CSP would block all scripts.
+  await headers();
+
   return (
     <html
       lang="en"
