@@ -17,8 +17,11 @@ export const contactSchema = z.object({
     .trim()
     .min(10, "Say a little more — at least 10 characters.")
     .max(5000),
-  /** Honeypot. Humans never see this field; anything in it means "bot". */
-  website: z.string().max(0).optional().or(z.literal("")),
+  /** Honeypot. Humans never see this field; anything in it means "bot".
+      Deliberately lax here so a filled honeypot still passes validation —
+      the API route then answers with a fake success instead of an error
+      that would tip the bot off. */
+  website: z.string().max(200).optional(),
   /** Cloudflare Turnstile response token (required when Turnstile is on). */
   turnstileToken: z.string().max(4096).optional(),
 });
